@@ -1,0 +1,1131 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f8f3ea"><title>Helene的厨房手账</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f8f3ea;color:#32251e;font:16px/1.6 system-ui,sans-serif}main{max-width:850px;margin:auto;padding:32px 18px 64px}header{padding:28px 24px;background:#432b22;color:#fff4e6;border-radius:22px}h1,h2,h3,p{margin:0 0 12px}h1{font-family:serif;font-size:clamp(32px,6vw,54px);line-height:1.2}header p{margin:8px 0 0;color:#efcfb8}nav{display:flex;gap:8px;flex-wrap:wrap;margin:20px 0}button,.button{font:inherit;font-weight:650;padding:8px 14px;border:1px solid #a16c52;border-radius:10px;background:#fffaf3;color:#512e20;cursor:pointer;min-height:44px}button[aria-pressed=true],button.primary{background:#85442e;color:white;border-color:#85442e}article,form,aside{background:#fffdf8;border:1px solid #e5d5c6;border-radius:16px;padding:18px;margin-bottom:14px}form{display:grid;gap:12px}label{display:grid;gap:4px;font-weight:600;min-width:0}input,select,textarea{width:100%;min-width:0;min-height:44px;font:inherit;color:inherit;background:white;border:1px solid #aa9384;border-radius:8px;padding:8px}textarea{min-height:88px;resize:vertical}.grid{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(155px,100%),1fr))}.row{display:grid;grid-template-columns:2fr 1fr auto;gap:7px;align-items:end;margin-bottom:8px}.muted,small{color:#705548}.warn{color:#8e3021}#status:empty{display:none}#status{padding:10px;background:#f4dfcb;border-radius:10px;margin-bottom:12px}summary{cursor:pointer;font-weight:650}details p{margin-top:8px;white-space:pre-wrap;overflow-wrap:anywhere}button:disabled{opacity:.55;cursor:wait}form>button{justify-self:start}a{color:#85442e} [hidden]{display:none!important}
+.actions,.reference-heading{display:flex;align-items:center;flex-wrap:wrap;gap:8px}.reference-heading{justify-content:space-between;margin-bottom:12px}.reference-heading h2,.material-note-status{margin:0}.recipe-reference{margin-bottom:0}.recipe-reference p:last-child{margin-bottom:12px}.personal-text{white-space:pre-wrap;overflow-wrap:anywhere}.source-list{display:flex;flex-wrap:wrap;gap:4px 16px;padding:0;margin:10px 0 0;list-style:none}.source-list a{font-size:.875rem}.reference-tools,.reference-card{margin-bottom:14px}#guide>section{margin:22px 0}dialog{max-width:min(480px,calc(100% - 28px));width:100%;max-height:calc(100% - 28px);padding:0;border:1px solid #a16c52;border-radius:16px;background:#fffdf8;color:inherit}dialog::backdrop{background:#32251e80}dialog form{margin:0;border:0;border-radius:0}#material-note-status{margin:0}
+fieldset{min-width:0}.mold-estimator{border:1px solid #e5d5c6;border-radius:12px;padding:12px;margin:0}.mold-estimator legend{font-weight:650;padding:0 5px}.mold-estimator .actions{margin-top:8px}.mold-estimator p:empty{display:none}.check{display:flex;gap:8px;align-items:center;align-self:center}.check input{width:20px;min-height:20px;margin:0}#mold-status{margin:0}.reference-facts{margin:12px 0;padding-left:22px}.reference-facts li{margin:7px 0;line-height:1.6}
+.steps-field{margin:0;padding:12px;border:1px solid #e5d5c6;border-radius:12px}.steps-field legend{font-weight:650;padding:0 5px}.step-timeline{list-style:none;margin:12px 0;padding:0 0 0 20px;border-left:2px solid #d9ad93;margin-left:5px}.step-node{position:relative;padding-bottom:12px}.step-node:last-child{padding-bottom:0}.step-node::before{content:"";position:absolute;left:-27px;top:18px;width:12px;height:12px;border-radius:50%;background:#85442e;outline:3px solid #fffdf8}.step-body{display:grid;gap:8px;padding:12px;border:1px solid #e5d5c6;border-radius:10px}.step-body h3,.step-body p{margin:0}.step-body textarea{min-height:68px}.step-body button:disabled{cursor:default}.timeline-read .step-body{border:0;padding:0 0 6px}.timeline-read .step-node::before{top:8px}.step-text{white-space:pre-wrap;overflow-wrap:anywhere}
+</style><main><header><h1>Helene的厨房手账</h1></header><nav aria-label="手账功能"><button data-tab="bake">记一次制作</button><button data-tab="stock">材料库存</button><button data-tab="molds">我的模具</button><button data-tab="history">制作记录</button><button data-tab="guide">材料参考</button><button data-tab="backup">备份与迁移</button></nav><div id="status" role="status"></div><section id="bake"><form id="bake-form"><h2>记一次制作</h2><div class="grid"><label>成品名称<input name="title" required maxlength="100"></label><label>制作日期<input name="date" type="date" required></label><label>品类<select name="category"></select></label><label id="recipe-type-field">具体类型（选填）<select name="type"></select></label></div><label class="check"><input name="lightMeal" type="checkbox"> 标记为减脂餐</label><aside class="recipe-reference"><div id="hint"></div><div class="actions"><button type="button" id="recipe-reference">查看材料参考</button><button type="button" id="bake-note">补充我的笔记</button></div></aside><div class="grid"><label>主要做法<select name="method"><option>烘烤</option><option>蒸制</option><option>冷藏定型</option><option>冷冻定型</option><option>煮制</option><option>卤制</option><option>煎制</option><option>油炸</option><option>烘干</option><option>发酵</option><option>炒制</option><option>直接组装</option><option>其他</option></select></label><label><span id="temperature-label">烤箱温度（℃）</span><input name="temp" type="number" min="1" max="500" required></label><label><span id="duration-label">烘烤时间（分钟）</span><input name="minutes" type="number" min="0.1" step="0.1" required></label><label>实际成品数量（个或份）<input name="count" type="number" min="1" step="1" required></label></div><div><h3>用料</h3><p class="muted">从库存选择材料。第一次用的材料，可以先点「录入库存」。</p><div id="ingredients"></div><button type="button" id="add-row">添加材料</button> <button type="button" data-tab="stock">录入库存</button></div><fieldset class="mold-estimator"><legend>用模具估算产量（选填）</legend>
+<div class="grid"><label>使用模具<select name="moldId"><option value="">不使用</option></select></label>
+<label id="fill-weight-field" hidden>可用于入模的总重量（克）<input name="fillWeight" type="number" min="0.01" max="10000000" step="0.01" placeholder="不填则用用料总重量"></label></div>
+<p id="mold-estimate" aria-live="polite"></p><div class="actions"><button type="button" id="add-mold-from-recipe">新增模具</button><button type="button" id="edit-mold-from-recipe" hidden>补记或修改克重</button><button type="button" id="use-mold-estimate" hidden>用估算数填入成品数量</button></div></fieldset>
+<fieldset class="steps-field"><legend>制作步骤</legend>
+<p class="muted">按顺序添加。时间可写钟点、用时或「第 2 天」，也可以留空。</p>
+<ol id="step-list" class="step-timeline"></ol>
+<button type="button" id="add-step">添加步骤</button>
+<template id="step-template"><li class="step-node">
+  <div class="step-body"><h3 data-step-heading></h3>
+  <label>时间或用时（选填）<input data-step-time maxlength="60" placeholder="如 09:30、20 分钟、次日"></label>
+  <label>操作<textarea data-step-action maxlength="10000" rows="2" placeholder="如蒸熟外皮，放凉后包馅"></textarea></label>
+  <div class="actions"><button type="button" data-step-up>上移</button><button type="button" data-step-down>下移</button><button type="button" data-step-remove>删除步骤</button></div></div>
+</li></template>
+</fieldset><label>试做口感与下次调整<textarea name="notes" maxlength="10000"></textarea></label><p id="estimate" aria-live="polite"></p><button class="primary">保存并扣库存</button></form></section>
+<section id="stock" hidden><div id="alerts"></div><form id="batch-form"><h2 id="batch-heading">录入采购批次</h2><label>材料名称<input name="name" required maxlength="80" list="stock-names"></label><datalist id="stock-names"></datalist><div class="grid"><label>原包装重量（克）<input name="size" type="number" min="0.01" step="0.01" required></label><label>买入价（元）<input name="price" type="number" min="0" step="0.01" required></label><label>当前剩余（克）<input name="left" type="number" min="0" step="0.01" placeholder="默认等于原包装重量"></label></div><div class="grid"><label>购买日期<input name="bought" type="date" required></label><label>包装到期日<input name="expiry" type="date"></label><label>开封日<input name="opened" type="date"></label><label>开封后可用天数<input name="days" type="number" min="1" max="36500"></label></div><div><button class="primary">保存批次</button> <button type="button" id="cancel-edit" hidden>取消修改</button></div></form><h2>库存批次</h2><div id="batches"></div></section>
+<section id="molds" hidden><div class="reference-heading"><h2>我的模具</h2><button type="button" id="add-mold">新增模具</button></div><div id="mold-list"></div></section>
+<section id="history" hidden><h2>制作记录</h2><article class="grid"><label>按品类查看<select id="history-category"><option value="">全部品类</option></select></label></article><div id="records"></div></section><section id="guide" hidden>
+  <article class="reference-tools">
+    <div class="reference-heading"><h2>材料参考</h2><button type="button" id="add-material-note">补充我的笔记</button></div>
+    <div class="grid">
+      <label>成品类别<select id="guide-type"><option value="">全部类别</option></select></label>
+      <label>参考主题<select id="guide-group"><option value="">全部主题</option><option>烘焙与甜点</option><option>肉类与水产</option><option>蔬菜与保存</option><option>发酵与宠物零食</option></select></label><label>搜索材料<input type="search" id="guide-search" placeholder="如牛腱、土豆、发芽、冷冻"></label>
+    </div>
+  </article>
+  <section aria-labelledby="notes-heading"><h3 id="notes-heading">我的材料笔记</h3><div id="material-notes"></div></section>
+  <section aria-labelledby="guide-heading"><h3 id="guide-heading">材料作用与调整</h3><div id="guides"></div></section>
+</section>
+<section id="backup" hidden><article><h2>备份与迁移</h2>
+<p>资料保存在当前设备的这个浏览器。换设备前，请先导出备份，再把 JSON 文件带到另一台设备导入。</p>
+<div class="actions"><button type="button" id="export-backup">导出备份</button></div></article>
+<article><label>导入备份<input type="file" id="import-backup" accept=".json,application/json"></label><p>导入会替换此浏览器里的资料。需要保留旧资料时，先导出一份。</p></article></section><dialog id="material-editor" aria-labelledby="material-editor-heading">
+  <form id="material-note-form">
+    <h2 id="material-editor-heading">补充我的笔记</h2>
+    <label>材料名称<input name="material" required maxlength="80" list="reference-material-names"></label>
+    <datalist id="reference-material-names"></datalist>
+    <label>适用类别<select name="type"><option value="">通用</option></select></label>
+    <label>我的笔记<textarea name="text" required maxlength="2000" placeholder="例如换了哪种材料、用了多少克、口感或形态有什么变化"></textarea></label>
+    <p id="material-note-status" role="status" class="warn" hidden></p>
+    <div class="actions"><button class="primary">保存笔记</button><button type="button" id="cancel-material-note">取消</button></div>
+  </form>
+</dialog>
+<dialog id="mold-editor" aria-labelledby="mold-editor-heading"><form id="mold-form">
+<h2 id="mold-editor-heading">新增模具</h2>
+<label>模具名称<input name="name" required maxlength="80" placeholder="例如 6 连玛芬模"></label>
+<label>尺寸或容量（选填）<input name="size" maxlength="100" placeholder="例如 6 寸圆模、长 8 × 宽 4 × 高 3 cm"></label>
+<div class="grid"><label>每模格数<input name="cavities" type="number" required min="1" max="1000" step="1" value="1"></label>
+<label>每格装料克重（选填）<input name="fillGrams" type="number" min="0.01" max="100000" step="0.01"></label></div>
+<p class="muted">只有尺寸也能先保存。试做时称一次实际入模克重，再补到这里。</p>
+<p id="mold-status" role="status" class="warn" hidden></p>
+<div class="actions"><button class="primary">保存模具</button><button type="button" id="cancel-mold">取消</button></div>
+</form></dialog></main><script>const bakingSource = 'https://www.kingarthurbaking.com';
+const materialReferences = [
+  {
+    name: '面粉（低筋、中筋、高筋）',
+    aliases: ['面粉', '低筋', '中筋', '高筋', '普通面粉', '蛋糕粉', '面包粉'],
+    effect: '小麦面粉遇水后能形成面筋。蛋白质含量越高，通常越容易形成有弹性的面筋结构。',
+    tips: {
+      饼干: '换用高筋粉可能让部分曲奇更有嚼劲。先试烤几块，对比边缘酥脆度和中心口感。',
+      蛋糕: '低筋粉适合追求细软组织的蛋糕。换成中筋粉后，观察切面是否变粗，拌到看不见干粉即可。',
+      面包: '高筋粉适合需要弹性和支撑力的面团。换品牌或换中筋粉时，观察揉面后的延展性和整形时的支撑力。'
+    },
+    sources: [
+      ['低筋粉与中筋粉的比较', '/blog/2023/01/18/cake-flour-vs-all-purpose-flour'],
+      ['用高筋粉做饼干的对照试验', '/blog/2020/09/02/bread-flour-for-cookies'],
+      ['用高筋粉与中筋粉做面包的对照试验', '/blog/2022/09/22/bread-flour-vs-all-purpose-flour']
+    ]
+  },
+  {
+    name: '全麦粉',
+    aliases: ['全麦粉', '全麦面粉'],
+    effect: '全麦粉通常比白面粉吸收更多液体，加入后也会带来更明显的谷物风味。',
+    tips: {
+      饼干: '替换一部分面粉试烤，比较冷却后的酥度和谷物风味。',
+      蛋糕: '先少量替换，观察面糊稠度和切面。颜色和风味的变化在清淡的蛋糕里更容易察觉。',
+      面包: '从部分替换开始，记录面团软硬、实际加水量和成品高度。高比例替换时，面团往往需要更多液体。'
+    },
+    sources: [['全麦粉替换试验', '/blog/2020/06/22/how-to-substitute-whole-wheat-for-white-flour-in-baking']]
+  },
+  {
+    name: '玉米淀粉与澄粉',
+    aliases: ['玉米淀粉', '粟粉', '澄粉', '澄面', '小麦淀粉'],
+    effect: '玉米淀粉可用于调整混合粉的质地。澄粉是小麦淀粉，也常用于蒸制冰皮；调整淀粉种类或比例会影响熟皮的韧性。',
+    tips: {蛋糕: '配方明确写玉米淀粉时，认准包装上的「淀粉」。若用它和中筋粉调配低筋粉的替代品，先小批试做，对比细腻度。', 冰皮月饼:'确认配方用的是澄粉还是玉米淀粉。想换种类时只试一小份，比较放凉后的软硬、黏度和压模纹路。', 雪媚娘:'先按配方称玉米淀粉。调整用量时，保持蒸制条件和皮的厚度一致，比较擀开是否容易裂。'},
+    sources: [['烘焙教室的低筋粉替代示例', 'https://shop.kingarthurbaking.com/content/class-pdfs/Snowman-Cupcakes.pdf'],['冰皮蒸制参考','https://thewoksoflife.com/snow-skin-mooncakes/'],['雪媚娘外皮配方','https://home.panasonic.cn/support/attachments/auld/manual/NU-JK100W.pdf']]
+  },
+  {
+    name: '鸡蛋',
+    aliases: ['鸡蛋', '蛋液', '全蛋', '蛋黄', '蛋白', '蛋清'],
+    effect: '鸡蛋在受热后帮助成品定型，也能帮助黏合。打发的蛋白或全蛋还能把空气带入面糊。',
+    tips: {
+      饼干: '调整蛋量前先称去壳后的蛋液，试烤少量并比较厚度和冷却后的松散程度。',
+      蛋糕: '戚风、海绵和天使蛋糕依赖蛋泡提供蓬松度，换蛋或减蛋时容易改变高度。乳酪蛋糕也依赖鸡蛋凝固来支撑切面。',
+      面包: '甜面团换不同大小的鸡蛋时，可以称实际蛋液重量，观察换蛋后面团软硬和成品切面。'
+    },
+    sources: [
+      ['鸡蛋功能和替换试验', '/blog/2021/01/21/guide-for-substituting-eggs-best-egg-replacers'],
+      ['蛋糕与乳酪蛋糕指南', '/learn/guides/cake']
+    ]
+  },
+  {
+    name: '黄油',
+    aliases: ['黄油', '奶油块', '牛油'],
+    effect: '黄油带来香气和柔润口感。软化黄油可与糖一起打入细小空气泡，融化后则失去这种打发能力。',
+    tips: {
+      饼干: '软化和融化黄油做出的饼干口感可能不同。换做法时先试烤一块，再根据摊开的程度和中心口感决定是否冷藏面团。',
+      蛋糕: '需要打发黄油和糖的配方，留意黄油应柔软且仍能保持形状。改成融化黄油或液态油时，比较蛋糕高度和切面。',
+      面包: '黄油让甜面包组织更柔软。调整用量时，记录揉面时间、发酵状态和第二天的口感。'
+    },
+    sources: [
+      ['融化黄油与饼干口感试验', '/blog/2022/04/19/how-to-make-fudgier-cookies-melted-butter'],
+      ['油与黄油在蛋糕里的作用', '/blog/2022/06/28/oil-for-moist-rich-cake-like-boxed-mix']
+    ]
+  },
+  {
+    name: '植物油',
+    aliases: ['植物油', '玉米油', '菜籽油', '葵花籽油', '食用油', '色拉油', '液态油'],
+    effect: '多种植物油在室温下仍为液态，能让成品冷却后吃起来柔润。不同油的香气也会影响成品。',
+    tips: {
+      蛋糕: '想比较植物油和黄油，选明确支持换油的配方试做。需要黄油打发的配方换油后，重点看高度和松软度。',
+      面包: '少量油脂可让组织更柔软。添加后观察揉面状态和冷却后的回弹。'
+    },
+    sources: [
+      ['试验厨房的植物油蛋糕说明', '/blog/2022/06/28/oil-for-moist-rich-cake-like-boxed-mix'],
+      ['面包原料与油脂说明', 'https://shop.kingarthurbaking.com/content/class-pdfs/Bread101_February2025.pdf']
+    ]
+  },
+  {
+    name: '水与牛奶',
+    aliases: ['水', '牛奶', '鲜奶', '纯奶', '全脂奶', '全脂牛奶'],
+    effect: '水让面粉吸湿，影响面糊稠度和面团软硬。牛奶除了水，还提供乳糖和乳蛋白，会改变风味和烘烤颜色。',
+    tips: {
+      蛋糕: '用水替代部分牛奶试做时，比较奶香、表面颜色和冷却后的口感。',
+      面包: '面粉吸水不同。换水或牛奶时逐步加入，记录实际重量、面团黏度和成品组织。'
+    },
+    sources: [
+      ['面包里的水', '/pro/reference/water'],
+      ['面包原料与牛奶说明', 'https://shop.kingarthurbaking.com/content/class-pdfs/Bread101_February2025.pdf']
+    ]
+  },
+  {
+    name: '奶油奶酪与淡奶油',
+    aliases: ['奶油奶酪', '奶油芝士', '淡奶油', '稀奶油', 'cream cheese'],
+    effect: '奶油奶酪提供乳酪风味和浓稠底料，淡奶油会改变奶香和乳脂含量。巴斯克乳酪蛋糕的凝固也依赖鸡蛋。',
+    tips: {蛋糕: '做巴斯克时，换品牌或调整淡奶油用量，先小批对照。完全冷却后比较切面、软硬和奶香。', 慕斯:'打发的淡奶油带入空气。按配方打至柔软、有纹路的状态，再分次拌入温度合适的慕斯底，观察切面是否均匀。', 雪媚娘:'淡奶油打到能保持形状，再包进已放凉的外皮。记录打发程度，比较冷藏后的饱满度。', '布丁／奶冻':'奶冻里的奶油影响醇厚度；改变牛奶和奶油比例时，保留一份原配方作对照，对比凝固后的晃动和入口质地。'},
+    sources: [
+      ['试验厨房的巴斯克配方', '/recipes/basque-cheesecake-tarta-de-queso-recipe'],
+      ['乳酪蛋糕结构说明', '/learn/guides/cake'],['Valrhona 奶油打发与慕斯','https://essentials.valrhona.com/essential/53'],['雪媚娘奶油馅','https://home.panasonic.cn/support/attachments/auld/manual/NU-JK100W.pdf'],['奶冻配方','https://www.greatbritishchefs.com/recipes/creme-fraiche-panna-cotta-recipe']
+    ]
+  },
+  {
+    name: '泡打粉与小苏打',
+    aliases: ['泡打粉', '发粉', '小苏打', '苏打粉', '碳酸氢钠'],
+    effect: '两者都可让面糊产生气体。泡打粉自带酸性组分，小苏打需要配方里有足够的酸性材料。',
+    tips: {
+      饼干: '更换膨松剂或调整用量，可能改变饼干的颜色、摊开程度和厚度。按原配方先烤一块作为对照。',
+      蛋糕: '遇到酸奶、柠檬汁或天然可可粉时，先检查原配方的膨松剂搭配。想调整时先小批试做，观察高度和切面。'
+    },
+    sources: [['泡打粉和小苏打的区别', '/blog/2021/09/10/baking-soda-vs-baking-powder-substitutions']]
+  },
+  {
+    name: '酵母',
+    aliases: ['酵母', '干酵母', '鲜酵母', '耐高糖酵母'],
+    effect: '酵母发酵产生二氧化碳，使面团膨胀。发酵速度会随用量、面团温度和配方变化。',
+    tips: {面包: '换酵母种类或改用量时，参照包装换算。用实际膨胀和面团状态判断发酵进度，同时记录室温和用时。'},
+    sources: [['酵母烘焙指南', '/blog/2023/05/10/guide-to-baking-with-yeast']]
+  },
+  {
+    name: '盐',
+    aliases: ['盐', '食盐', '海盐', '细盐'],
+    effect: '盐能增强风味。在酵母面团里，它还能影响面筋强度和发酵速度。',
+    tips: {面包: '减盐后观察发酵是否更快、整形时是否更黏软。不同粗细的盐换用时，按克数称量。'},
+    sources: [['盐在面包里的作用', '/pro/reference/salt']]
+  },
+  {
+    name: '可可粉',
+    aliases: ['可可', '天然可可粉', '碱化可可粉', '荷兰可可粉'],
+    effect: '天然可可粉带酸性，碱化可可粉的酸度较低。更换可可粉会影响颜色和风味，也可能改变小苏打的反应。',
+    tips: {
+      饼干: '若配方只用小苏打作为膨松剂，换可可粉前核对配方需要的种类。试烤后比较摊开程度和颜色。',
+      蛋糕: '换种类时先试一小份，比较高度和风味。可可粉不只是调颜色的材料。'
+    },
+    sources: [['可可粉与小苏打的搭配', '/blog/2021/09/10/baking-soda-vs-baking-powder-substitutions']]
+  },
+  {
+    name: '砂糖',
+    aliases: ['糖', '砂糖', '白砂糖', '细砂糖', '白糖', '红糖', '糖粉'],
+    effect: '糖除了提供甜味，还影响保湿、上色和成品的组织。',
+    tips: {
+      饼干: '减糖会改变摊开和脆度。等饼干完全冷却后再比较直径、厚度和口感。',
+      蛋糕: '依赖蛋泡的戚风、海绵蛋糕先小幅试做，比较高度、回缩和隔天的湿润度。',
+      面包: '普通酵母面包可以不加糖。甜面团减糖后观察发酵速度，并记录外皮的颜色和次日的柔软度。'
+    },
+    sources: [
+      ['饼干减糖试验', '/blog/2017/03/15/reduce-sugar-in-cookies-and-bars'],
+      ['蛋糕减糖试验', '/blog/2017/04/26/reduce-sugar-in-cake'],
+      ['面包减糖试验', '/blog/2017/05/16/reduce-sugar-in-yeast-bread']
+    ]
+  },
+  {
+    name: '糖浆与蜂蜜',
+    aliases: ['糖浆', '蜂蜜', '枫糖浆', '转化糖浆', '麦芽糖'],
+    effect: '糖浆和蜂蜜同时带入糖和水，甜度、浓度和风味也各不相同。换用后留意配方的总液体量。',
+    tips: {
+      饼干: '试烤后比较饼干中心是否变软，冷却后边缘是否仍然酥脆。',
+      蛋糕: '观察面糊是否变稀，以及表面上色是否变快。采用黄油打发法时，特别留意组织和高度。',
+      面包: '用糖浆或蜂蜜替换一部分糖时，记录面团黏度、实际加水量和烤后颜色。'
+    },
+    sources: [['液态甜味料替换试验', '/blog/2017/08/18/baking-with-liquid-sweeteners']]
+  },
+  {
+    name: '吉利丁',
+    aliases: ['吉利丁', '明胶', '鱼胶粉'],
+    effect: '吉利丁先用冷水泡软或泡开，再在温热的液体中溶解，混合液冷却后会形成凝胶。',
+    tips: {
+      慕斯: '杯装和脱模慕斯需要的支撑力不同。按配方选用对应规格的吉利丁，记录用量和冷藏后的硬度。部分巧克力慕斯靠巧克力和奶油也能定型。',
+      '布丁／奶冻': '用吉利丁定型的奶冻，先确保吉利丁在温热底液中完全溶解。冷藏到配方要求的时长后，再比较晃动程度和脱模效果。'
+    },
+    sources: [
+      ['Valrhona 多款巧克力慕斯', 'https://www.valrhona.com/en/inspiring-you/recipes/all-our-recipes/5-shades-of-mousse'],
+      ['Valrhona 慕斯常见问题', 'https://www.valrhona.us/our-recipes/tips-and-tricks/valrhona-chef-s-tips-tricks'],
+      ['Marcello Tully 的酸奶油奶冻', 'https://www.greatbritishchefs.com/recipes/creme-fraiche-panna-cotta-recipe']
+    ]
+  },
+  {
+    name: '巧克力',
+    aliases: ['巧克力', '黑巧', '白巧', '牛奶巧克力'],
+    effect: '巧克力带来风味，也会影响冷藏后的硬度。不同种类的巧克力，在同一类慕斯里可能需要不同的用量和混合温度。',
+    tips: {
+      慕斯: '先将温热液体与融化巧克力分次混成有光泽的乳化底，按对应配方的温度拌入打发奶油。换黑巧、牛奶巧克力或白巧时，选对应的配方做对照。'
+    },
+    sources: [['Valrhona 巧克力香缇慕斯', 'https://essentials.valrhona.com/essential/53']]
+  },
+  {
+    name: '糯米粉与粘米粉',
+    aliases: ['糯米粉', '粘米粉', '籼米粉', '水磨糯米粉'],
+    effect: '糯米粉让熟皮有黏性和软糯感。冰皮常把糯米粉、粘米粉和淀粉搭配使用，改变比例时会影响粘手程度和成形。',
+    tips: {
+      冰皮月饼: '糯米粉、粘米粉和澄粉分别称量，先按原比例把粉浆蒸熟。放凉后观察是否容易包馅、压模纹路是否清晰。',
+      雪媚娘: '糯米粉是常见雪媚娘皮的主体。先把粉浆蒸熟，放凉后再擀皮包馅。对比不同皮厚下的延展性和收口。'
+    },
+    sources: [
+      ['The Woks of Life 蒸制冰皮月饼', 'https://thewoksoflife.com/snow-skin-mooncakes/'],
+      ['松下蒸烤箱雪媚娘配方', 'https://home.panasonic.cn/support/attachments/auld/manual/NU-JK100W.pdf']
+    ]
+  },
+  {
+    name: '月饼馅与雪媚娘馅',
+    aliases: ['豆沙', '红豆沙', '莲蓉', '奶黄馅', '芒果', '草莓', '水果'],
+    effect: '馅料的软硬和表面水分会影响包制。冰皮压模通常用能搓成球的馅，雪媚娘常用打发淡奶油搭配水果。',
+    tips: {
+      冰皮月饼: '分别称皮和馅，先包一个试压，观察是否露馅和能否完整脱模。换馅时比较相同皮馅重量下的成形。',
+      雪媚娘: '皮放凉后再包打发奶油。用新鲜水果时沥干表面水分，记录皮厚、馅料重量和冷藏后是否渗水。'
+    },
+    sources: [
+      ['冰皮月饼包馅与压模', 'https://thewoksoflife.com/snow-skin-mooncakes/'],
+      ['雪媚娘外皮与奶油包馅示例', 'https://patents.google.com/patent/CN118648662A/zh']
+    ]
+  }
+];
+
+const produceStorage = ['加拿大卫生部蔬果储存指南', 'https://www.canada.ca/en/health-canada/services/food-guide/eating-support/kitchen/cooking-skills/storing-vegetables-fruits.html'];
+const blanchingGuide = ['NCHFP 蔬菜焯水与冷冻时间表', 'https://nchfp.uga.edu/how/freeze/freeze-general-information/blanching-vegetables/'];
+const freezingGuide = ['宾州州立大学蔬菜冷冻指南', 'https://extension.psu.edu/lets-preserve-freezing-vegetables'];
+const freezingTexture = ['NCHFP 冷冻对口感的影响', 'https://nchfp.uga.edu/blog/fresh-not-frozen'];
+const meatTemperatures = ['FoodSafety.gov 安全中心温度表', 'https://www.foodsafety.gov/food-safety-charts/safe-minimum-internal-temperatures'];
+const petIngredients = ['ASPCA 犬猫等宠物应避免的食物', 'https://www.aspca.org/pet-care/aspca-poison-control/people-foods-avoid-feeding-your-pets'];
+
+function kitchenReference(group,name,aliases,effect,facts,tips,sources) {
+  return {group,name,aliases,effect,facts,tips,sources};
+}
+
+const meatGroup = '肉类与水产';
+const vegetableGroup = '蔬菜与保存';
+const fermentationGroup = '发酵与宠物零食';
+
+materialReferences.push(
+  kitchenReference(meatGroup,'牛肉部位与做法',
+    ['牛肉','牛腱','牛腩','牛肩','牛胸肉','牛肋条','牛里脊','牛柳','菲力','牛排','西冷','肋眼','牛肉馅'],
+    '先看部位和厚度。筋多的大块适合带液体慢煮，嫩肉适合较短的煎、烤或快炒。',
+    [
+      ['牛腱、牛腩、牛肩','牛腱适合卤、炖，筋膜软化后切片。牛腩、牛胸和牛肩适合红烧、炖汤或焖煮。'],
+      ['牛里脊、肋眼、西冷','牛里脊适合煎牛排或切薄片快炒，肋眼、西冷适合煎烤。'],
+      ['牛肉馅','用于肉饼、肉丸或馅料。绞牛肉中心至少 71℃；整切牛排、烤肉块至少 63℃，静置 3 分钟。']
+    ],
+    {家常菜:'卤切片用牛腱，炖到软糯可选牛腩或牛肩。',卤牛肉:'牛腱适合整块卤制，熟后分装冷藏，冷却后更容易切成薄片。'},
+    [['康奈尔大学牛肉部位与烹调表','https://smallfarms.cornell.edu/wp-content/uploads/2021/01/Marketing-Livestock-Guide-2020-updated.pdf'],meatTemperatures]),
+
+  kitchenReference(meatGroup,'猪肉部位与做法',
+    ['猪肉','五花肉','猪五花','猪肩','梅花肉','猪里脊','猪排','猪排骨','猪肋排','排骨','猪肉馅'],
+    '选瘦嫩的里脊做快炒，选脂肪或筋膜较多的部位做慢煮。',
+    [
+      ['里脊、腰脊','里脊切片可快炒或煎。整块腰脊适合烤，长时间炖煮容易偏干。'],
+      ['猪肩、五花','猪肩适合焖、炖或慢烤。五花适合红烧、卤或烤。'],
+      ['排骨、肉馅','排骨可炖、焖或慢烤。猪肉馅可做蒸丸子和饺子馅，中心至少 71℃。']
+    ],
+    {家常菜:'红烧用五花，快炒可选里脊，炖汤或焖煮可用排骨。'},
+    [['美国猪肉委员会的猪肩指南','https://pork.org/cuts/pork-shoulder/'],['腰脊烹调指南','https://pork.org/cuts/pork-loin-roast/'],['排骨指南','https://www.pork.org/cuts/pork-ribs/'],meatTemperatures]),
+
+  kitchenReference(meatGroup,'羊肉部位与做法',
+    ['羊肉','羊肩','羊腱','羊腿','羊排','羊里脊','羊颈','羊肉馅'],
+    '羊肩和羊腱适合慢煮，羊排和羊里脊适合快速煎烤。',
+    [
+      ['羊肩、羊腱、羊颈','适合加汤汁焖炖。羊腱炖软后较易脱骨。'],
+      ['羊腿、羊排','整只羊腿适合烤，羊腿切块可以串烤。小羊排、羊里脊适合煎或烤。'],
+      ['中心温度','整切羊排和羊腿烤肉按至少 63℃、静置 3 分钟掌握。绞羊肉中心至少 71℃。']
+    ],
+    {家常菜:'慢炖用羊肩或羊腱，煎烤用小羊排。'},
+    [['美国羊肉委员会的分部位做法','https://americanlamb.com/faq/best-cooking-methods-by-lamb-cut/'],meatTemperatures]),
+
+  kitchenReference(meatGroup,'鸡鸭部位与做法',
+    ['鸡肉','鸡胸','鸡腿','鸡翅','鸡架','全鸡','鸭肉','鸭胸','鸭腿','鸡肉馅','鸭胸肉'],
+    '禽肉按部位选择做法，鸡胸偏瘦，鸡腿较耐炖，鸡翅带皮适合烤或卤。',
+    [
+      ['鸡胸、鸡腿','鸡胸可切片快炒、煎或蒸。鸡腿适合烤、卤和炖。鸡翅可烤或焖，鸡架可熬汤。'],
+      ['鸭胸、鸭腿','带皮鸭胸可先皮面煎出油再加热至熟。鸭腿适合慢炖或焖。'],
+      ['中心温度','鸡鸭等禽类整只、各部位和绞肉都至少 74℃。温度计测最厚处，避开骨头。']
+    ],
+    {家常菜:'想保留嫩度可用带骨鸡腿焖炖；鸡胸切成厚度接近的小块更易受热均匀。'},
+    [['加拿大鸡肉协会的部位烹调表','https://www.chicken.ca/cooking-tips/chicken-cooking-times'],meatTemperatures]),
+
+  kitchenReference(meatGroup,'鱼虾与贝类',
+    ['鱼','鱼片','鱼排','三文鱼','鳕鱼','鲈鱼','虾','虾仁','扇贝','蛤蜊','贝类','螃蟹','鱿鱼','海鲜'],
+    '整鱼适合清蒸，较厚的鱼排适合煎烤，虾仁和贝肉适合短时间烹调。',
+    [
+      ['鱼','鲈鱼可清蒸，三文鱼和鳕鱼可煎或烤。鱼中心达到 63℃，或鱼肉不透明且能用叉子轻松拨开。'],
+      ['虾、蟹、扇贝','加热至肉质不透明。蛤蜊、贻贝等带壳贝类煮至开壳，未开壳的丢弃。'],
+      ['储存','计划两天内用的鲜鱼虾冷藏在约 4℃ 或更低。留得更久可按餐密封冷冻，之后冷藏解冻。']
+    ],
+    {家常菜:'清蒸整鱼适合保持形状。虾仁快炒时留意最厚处已熟。'},
+    [meatTemperatures,['FoodSafety.gov 海鲜储存与处理','https://www.foodsafety.gov/blog/safe-selection-and-handling-fish-and-shellfish']]),
+
+  kitchenReference(meatGroup,'生肉或熟肉怎么冻',
+    ['生冻','熟冻','生肉','熟肉','肉馅','绞肉','冷冻肉','冻肉','解冻','剩菜','卤肉'],
+    '还没决定怎么做，可以把新鲜生肉按餐密封冷冻。已经做好、想复热即食，可以分装后冻熟食。',
+    [
+      ['冷藏与分装','冰箱冷藏保持约 4℃ 或更低，冷冻保持 −18℃ 或更低。生肉防漏、与熟食和可生吃的食材分开。生禽和绞肉通常 1–2 天内用掉或冻起来。'],
+      ['熟后冷冻','熟肉或炖菜分入浅盒尽快冷却，室温放置最多 2 小时，环境超过约 32℃ 时最多 1 小时。卤肉可带部分汤汁分装。'],
+      ['解冻与质地','优先在冰箱冷藏解冻。用冷水或微波解冻的生肉要立刻烹调。冷冻解冻可能流失一些汁水，密封分装有助于减少干耗。']
+    ],
+    {家常菜:'备餐时按一顿的量分装并标日期。想留给后续不同菜式可生冻，做好的卤肉、炖菜可以熟冻。',卤牛肉:'准备分餐时，卤好的牛肉可连少量卤汁分装，尽快冷却后冷藏或冷冻。'},
+    [['USDA 肉类冷藏时间','https://ask.fsis.usda.gov/article/How-long-can-I-keep-meat-in-the-refrigerator'],['USDA 剩菜处理','https://ask.fsis.usda.gov/article/How-do-I-handle-leftovers-safely/'],['USDA 冷冻与解冻指南','https://www.fsis.usda.gov/food-safety/safe-food-handling-and-preparation/food-safety-basics/freezing-and-food-safety']]),
+
+  kitchenReference(vegetableGroup,'蔬菜冷冻速查',
+    ['蔬菜','生冻','熟冻','焯水','冷冻','解冻','冰水','冰箱','冷冻口感'],
+    '多数适合冷冻的蔬菜先短时焯水，再冷却沥干分装，可减少颜色、风味和质地的变化。',
+    [
+      ['焯后冻','西兰花、菜花、四季豆、胡萝卜和菠菜适合先焯再冻。每种食材的时间不同，按切块大小查表。焯完立即冷却，沥干后密封。'],
+      ['可生冻','甜椒碎和洋葱碎可直接冷冻，解冻后适合做熟菜。番茄也可生冻留作汤和酱。'],
+      ['适合熟冻','南瓜泥、红薯泥适合先煮熟再冻。生菜、黄瓜等生吃时追求脆度的菜，冻后容易软塌出水，建议冷藏鲜用。']
+    ],
+    {家常菜:'按以后怎么吃来决定是否冻。煮汤、炖炒可接受少量软化，生食沙拉更适合冷藏鲜用。'},
+    [blanchingGuide,freezingGuide,freezingTexture]),
+
+  kitchenReference(vegetableGroup,'土豆：发芽与冷冻',
+    ['土豆','马铃薯','洋芋','发芽','发绿','龙葵素','薯条'],
+    '整颗土豆放在阴凉、避光、通风处，减少发绿和发芽。',
+    [
+      ['发芽能不能吃','发绿、明显发芽、干瘪或发苦的土豆整颗丢弃。对仅有很小芽眼、其余新鲜且无发绿的土豆，应充分挖掉芽眼及周围组织；拿不准就丢弃。一般烹煮无法可靠去除糖苷生物碱。'],
+      ['怎么冻','新鲜小土豆可按指南焯水、冷却沥干再冻。普通煮土豆块冻后容易粉散或水软。留作薯条可按对应指南预处理。']
+    ],
+    {家常菜:'想吃口感完整的土豆块就尽量鲜用；备薯条选专门的冷冻处理流程。'},
+    [['德国联邦风险评估研究所土豆指南','https://www.bfr.bund.de/en/press-release/solanine-in-potatoes-green-and-strongly-germinating-potato-tubers-should-be-sorted-out/'],['NCHFP 小土豆与薯条冷冻法','https://nchfp.uga.edu/how/freeze/vegetables/freezing-new-irish-potatoes/'],['NCHFP 不宜冷冻的熟食','https://nchfp.uga.edu/papers/UGA_Publications/FreezingPreparedFoods.pdf']]),
+
+  kitchenReference(vegetableGroup,'洋葱与大蒜',
+    ['洋葱','大蒜','蒜瓣','蒜头','红葱头','发芽','蒜芽'],
+    '整颗放阴凉、干燥、通风处。切开后装盒冷藏，尽快使用。',
+    [
+      ['发芽能不能吃','如果只是发芽，鳞茎仍结实且无霉斑、黏软或腐烂，可以去掉芽和干缩部分再做熟菜。发霉、腐烂或黏软的丢弃。'],
+      ['怎么冻','切碎洋葱可以生冻，用来炒菜或煮汤。冻后会变软。大蒜冻后风味可能改变，想保留鲜味时少量买、按需用。']
+    ],
+    {家常菜:'做汤或炖菜可以直接用分装的冻洋葱碎，凉拌或想保留脆度时用新鲜的。'},
+    [produceStorage,['欧洲食品信息委员会洋葱与大蒜指南','https://www.eufic.org/en/food-safety/article/how-to-store-onions-and-garlic-to-keep-them-fresh-longer-and-minimise-sprouting'],freezingGuide,freezingTexture]),
+
+  kitchenReference(vegetableGroup,'叶菜：菠菜、白菜和生菜',
+    ['菠菜','小白菜','白菜','青菜','生菜','油麦菜','叶菜','羽衣甘蓝'],
+    '叶菜放冷藏蔬果抽屉。叶片有积水时先沥干，避免压坏。',
+    [
+      ['焯后冻','菠菜及适合做熟菜的叶菜可按品种焯水，冰水冷却后沥干、分装。冻后偏软，适合煮汤、拌馅或做熟菜。'],
+      ['冷藏鲜用','生菜和其他追求脆嫩口感的沙拉叶冻后容易塌软出水。']
+    ],
+    {家常菜:'留作汤和馅的菠菜可以焯后冻；凉拌或沙拉用新鲜叶菜。'},
+    [produceStorage,blanchingGuide,freezingTexture]),
+
+  kitchenReference(vegetableGroup,'西兰花、菜花与胡萝卜',
+    ['西兰花','西蓝花','菜花','花椰菜','胡萝卜','红萝卜'],
+    '西兰花和菜花放冷藏。胡萝卜去叶后冷藏，切开或去皮后装盒。',
+    [
+      ['焯后冻','西兰花、菜花分小朵，胡萝卜按常用形状切好，分别按时间表焯水。冷却沥干再分包。'],
+      ['解冻口感','冻后通常比鲜菜略软，适合炒、烤、煮汤，也可直接下锅。']
+    ],
+    {家常菜:'混合备菜时先分开焯水，避免用同一时间把小块煮过头。'},
+    [produceStorage,blanchingGuide,['NCHFP 冻菜烹调建议','https://nchfp.uga.edu/how/freeze/freeze-general-information/thawing-and-preparing-foods-for-serving']]),
+
+  kitchenReference(vegetableGroup,'豌豆、四季豆与玉米',
+    ['豌豆','四季豆','菜豆','豆角','荷兰豆','玉米','玉米粒'],
+    '鲜豆和鲜玉米冷藏，计划放得更久可以焯水冷冻。',
+    [
+      ['焯后冻','豆类按品种去筋或剥壳，玉米可分整穗或粒，分别按表焯水、冷却沥干后冷冻。'],
+      ['口感','玉米粒和豌豆比高水分的生菜、黄瓜更耐冻。四季豆复热后仍应充分煮熟。']
+    ],
+    {家常菜:'准备做炒饭或汤时，可以先冻成小份，方便直接取用。'},
+    [produceStorage,blanchingGuide,freezingTexture]),
+
+  kitchenReference(vegetableGroup,'黄瓜、甜椒与西葫芦',
+    ['黄瓜','青瓜','甜椒','彩椒','灯笼椒','西葫芦','夏南瓜','芹菜'],
+    '整颗蔬菜放冷藏蔬果抽屉，切开后密封冷藏。',
+    [
+      ['不宜冷冻作凉菜','黄瓜和芹菜冷冻后会变软、出水。如果想保留脆感，直接冷藏鲜用。'],
+      ['甜椒可生冻','切块或切丝、擦干表面水分再冻，适合后续炒、煮。西葫芦片可先焯水再冻，留作熟菜。']
+    ],
+    {家常菜:'凉拌黄瓜用新鲜的。甜椒用来煮汤或炒熟时，可以提前切好冷冻。'},
+    [produceStorage,freezingGuide,freezingTexture]),
+
+  kitchenReference(vegetableGroup,'番茄',
+    ['番茄','西红柿','小番茄','圣女果','番茄酱','冷冻番茄'],
+    '整颗番茄可室温放到成熟，成熟后若暂时吃不完可以冷藏。切开的番茄包好冷藏。',
+    [
+      ['可生冻或熟冻','可以生冻后留作汤或炖菜，也能先煮成番茄酱再分装冷冻。'],
+      ['解冻口感','解冻后会软化并出水，适合做熟菜，做生食番茄片宜用新鲜的。']
+    ],
+    {家常菜:'用途已经确定是意面酱或汤底时，煮好分装更方便。'},
+    [produceStorage,['密歇根州立大学可直接冷冻的蔬菜','https://www.canr.msu.edu/resources/freezing_foods'],freezingTexture]),
+
+  kitchenReference(vegetableGroup,'南瓜与红薯',
+    ['南瓜','冬南瓜','贝贝南瓜','红薯','地瓜','甘薯','番薯','红薯泥'],
+    '完整的成熟南瓜和红薯放阴凉、通风处。切开的南瓜密封冷藏。',
+    [
+      ['优先熟冻','适合先蒸、煮或烤软，再压泥、冷却，密封分装。用来做汤、馅或泥比较合适。'],
+      ['解冻口感','解冻后可能比鲜做偏湿、偏软。想保留烤块的边缘口感，尽量鲜做。']
+    ],
+    {家常菜:'计划用作汤或泥时先熟后冻。切块烤制、强调表面口感时用新鲜的。'},
+    [produceStorage,['NCHFP 蔬菜处理与冷冻表','https://nchfp.uga.edu/papers/UGA_Publications/uga_freeze_veg.pdf'],freezingTexture]),
+
+  kitchenReference(vegetableGroup,'食用菌：香菇与口蘑',
+    ['蘑菇','香菇','口蘑','平菇','杏鲍菇','食用菌','鲜菌菇'],
+    '新鲜食用菌冷藏、保持干爽，避免长时间积水。',
+    [
+      ['先蒸或炒再冻','按大小切分，蒸或用少量油加热后冷却分装。能用在汤、炖菜或熟馅里。'],
+      ['质地','冻后更容易软化。想要鲜炒时的口感，可以用冷藏的新鲜食用菌。']
+    ],
+    {家常菜:'用作汤料时可以分小份熟冻，需煎出焦香时优先鲜用。'},
+    [['FDA 生鲜蔬果储存建议','https://www.fda.gov/food/buy-store-serve-safe-food/selecting-and-serving-produce-safely'],['NCHFP 蔬菜处理与冷冻表','https://nchfp.uga.edu/papers/UGA_Publications/uga_freeze_veg.pdf']]),
+
+  kitchenReference(vegetableGroup,'豆芽与种子芽菜',
+    ['豆芽','绿豆芽','黄豆芽','苜蓿芽','芽菜','发芽'],
+    '作为食材出售的豆芽、种子芽菜要冷藏，烹调时充分加热。',
+    [
+      ['能不能生食','芽菜的温湿生长环境也有利于细菌繁殖，清洗无法可靠去除风险。孕妇、老人、儿童及免疫力较弱者应避免生吃或仅略加热的芽菜。'],
+      ['储存','购买时选择冷藏、外观新鲜的芽菜。出现黏滑、腐烂或异味时丢弃。']
+    ],
+    {家常菜:'做炒豆芽或汤时充分加热，需要脆嫩口感就现买现做。'},
+    [['FDA 芽菜与生鲜蔬果处理指南','https://www.fda.gov/food/buy-store-serve-safe-food/selecting-and-serving-produce-safely']]),
+
+  kitchenReference(fermentationGroup,'酸奶：牛奶与菌种',
+    ['酸奶','发酵乳','酸奶菌粉','酸奶菌种','鲜奶','牛奶','发酵剂'],
+    '酸奶菌种产酸，使乳蛋白凝结。按菌种说明或经过验证的配方操作。',
+    [
+      ['制作记录','记下奶的种类、菌种品牌、发酵温度与时长。使用巴氏杀菌乳，保持容器和工具清洁。'],
+      ['储存与口感','发酵完成后冷藏。冷冻后可能分层或有颗粒感，想吃到原来的质地时优先冷藏。']
+    ],
+    {酸奶:'试做时一次只改一个条件，对比冷藏后的酸度、凝固和乳清析出。'},
+    [['犹他州立大学安全家庭发酵','https://extension.usu.edu/preserve-the-harvest/research/tips-to-safely-ferment-at-home'],['犹他州立大学牛奶发酵资料','https://extension.usu.edu/preserve-the-harvest/acidophilus-milk']]),
+
+  kitchenReference(fermentationGroup,'酒类发酵记录',
+    ['酒','酒酵母','葡萄酒','果酒','酿酒','酒曲','发酵'],
+    '记录原料、酵母和批次方便比较。采用针对酒种的可靠配方，并按其清洁、消毒和装瓶要求处理。',
+    [
+      ['制作记录','可记原料品种、投酵母日期、实际温度和阶段变化。'],
+      ['宠物零食','酒精和含酒精食物不用于猫狗零食。']
+    ],
+    {酒:'步骤里分开记录主发酵和后续处理。'},
+    [['宾州州立大学酿酒资料','https://extension.psu.edu/food-safety-and-quality/grape-and-wine-production/wine-production?tab=default'],petIngredients]),
+
+  kitchenReference(fermentationGroup,'猫狗零食的材料',
+    ['宠物零食','猫零食','狗零食','猫咪','狗狗','鸡胸','肉干','洋葱','木糖醇','葡萄干','宠物'],
+    '给猫狗做零食时单独备料，避免直接使用人吃的腌料、调味粉或剩菜。',
+    [
+      ['猫狗都避开','洋葱、大蒜、韭葱等葱属食材，以及巧克力、咖啡因和酒精。熟制也不能可靠消除葱属食材的风险。'],
+      ['狗特别留意','葡萄、葡萄干和木糖醇都不能用于狗零食。查看无糖花生酱等复合食材的配料表。'],
+      ['含肉零食','选择充分加热的做法；家庭烘干不能替代杀菌步骤。若没有经验证的常温保存工艺，按易腐食物冷藏或冷冻。']
+    ],
+    {猫零食:'可记录肉类种类、是否充分加热及分装日期。',狗零食:'入料前先检查复合食材里是否有木糖醇、葡萄干、洋葱或大蒜。'},
+    [petIngredients,['USDA 肉干制作与烘干安全','https://ask.fsis.usda.gov/article/Why-is-temperature-important-when-making-jerky']])
+);
+
+
+const $ = id => document.getElementById(id);
+const baking = $('bake-form'), inventory = $('batch-form');
+const stepList=$('step-list');
+function numberSteps() {
+  const rows=[...stepList.children];
+  rows.forEach((row,index)=>{
+    const number=index+1;
+    row.querySelector('[data-step-heading]').textContent='第 '+number+' 步';
+    row.querySelector('[data-step-time]').setAttribute('aria-label','第 '+number+' 步时间或用时（选填）');
+    row.querySelector('[data-step-action]').setAttribute('aria-label','第 '+number+' 步操作');
+    row.querySelector('[data-step-up]').disabled=index===0;
+    row.querySelector('[data-step-down]').disabled=index===rows.length-1;
+  });
+}
+function addStep({time='',action=''}={}, focus=false) {
+  const row=$('step-template').content.firstElementChild.cloneNode(true);
+  row.querySelector('[data-step-time]').value=time;
+  const actionInput=row.querySelector('[data-step-action]');
+  actionInput.value=action;
+  row.querySelector('[data-step-up]').onclick=()=>{
+    const previous=row.previousElementSibling;
+    if (previous) stepList.insertBefore(row,previous);
+    numberSteps();
+    actionInput.focus();
+  };
+  row.querySelector('[data-step-down]').onclick=()=>{
+    const next=row.nextElementSibling;
+    if (next) stepList.insertBefore(next,row);
+    numberSteps();
+    actionInput.focus();
+  };
+  row.querySelector('[data-step-remove]').onclick=()=>{
+    const nearby=row.nextElementSibling||row.previousElementSibling;
+    row.remove();
+    if (nearby) nearby.querySelector('[data-step-action]').focus();
+    else $('add-step').focus();
+    numberSteps();
+  };
+  stepList.append(row);
+  numberSteps();
+  if (focus) actionInput.focus();
+}
+$('add-step').onclick=()=>addStep({},true);
+function recordTimeline(record) {
+  if (Array.isArray(record.timeline) && record.timeline.length) return record.timeline;
+  return record.steps ? [{time:'',action:record.steps}] : [];
+}
+function loadTimeline(timeline=[]) {
+  stepList.replaceChildren();
+  if (timeline.length) timeline.forEach(step=>addStep(step));
+  else addStep();
+}
+function enteredTimeline() {
+  return [...stepList.children].map(row=>({
+    time:row.querySelector('[data-step-time]').value.trim(),
+    action:row.querySelector('[data-step-action]').value.trim(),
+  })).filter(step=>step.time||step.action);
+}
+function renderTimeline(record) {
+  const timeline=recordTimeline(record);
+  if (!timeline.length) return '<p class="muted">暂无步骤</p>';
+  return '<ol class="step-timeline timeline-read" aria-label="制作步骤时间线">'+timeline.map(({time,action},index)=>
+    '<li class="step-node"><div class="step-body"><h3>第 '+(index+1)+' 步</h3>'+
+    (time?'<p class="muted">'+esc(time)+'</p>':'')+'<p class="step-text">'+esc(action)+'</p></div></li>'
+  ).join('')+'</ol>';
+}
+
+let data = {batches:[], records:[], materialNotes:[], molds:[]}, ready = false, busy = false, editId = null;
+const localDay = () => new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Shanghai'}).format(new Date());
+const dayIndex = date => Date.parse(date+'T00:00:00Z') / 86400000;
+const dateAt = day => new Date(day*86400000).toISOString().slice(0,10);
+const money = value => '¥'+value.toFixed(2);
+const grams = value => Math.round(value*100)/100;
+const esc = value => String(value ?? '').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
+const guideCategory = $('guide-type'), guideGroup = $('guide-group'), guideSearch = $('guide-search');
+const noteEditor = $('material-editor'), noteForm = $('material-note-form');
+let editingNote = null;
+const categories = {
+  西式烘焙: ['饼干','蛋糕','面包'],
+  西式甜点: ['慕斯','布丁／奶冻'],
+  中式点心: ['冰皮月饼','雪媚娘','煎堆','荷花酥'],
+  中式面点: ['包子','馒头','肠粉'],
+  家常菜: ['卤牛肉'],
+  发酵食品: ['酸奶','酒'],
+  宠物零食: ['猫零食','狗零食'],
+  其他: [],
+};
+const groupedTypes=Object.keys(categories);
+function categoryOf(type) {
+  return groupedTypes.find(category=>category===type||categories[category].includes(type))||'其他';
+}
+function recipeType() {
+  return baking.elements.type.value || baking.elements.category.value;
+}
+function setRecipeTypes(type='') {
+  const choices=categories[baking.elements.category.value]||[];
+  baking.elements.type.replaceChildren(new Option('不细分',''),...choices.map(item=>new Option(item)));
+  baking.elements.type.value=choices.includes(type)?type:'';
+  $('recipe-type-field').hidden=!choices.length;
+}
+for (const label of groupedTypes) {
+  baking.elements.category.add(new Option(label));
+  $('history-category').add(new Option(label));
+  for (const select of [guideCategory,noteForm.elements.type]) {
+    const group=document.createElement('optgroup');
+    group.label=label;
+    group.append(new Option(label),...categories[label].map(item=>new Option(item)));
+    select.append(group);
+  }
+}
+function referenceTips(reference,type) {
+  const tips=Object.entries(reference.tips);
+  if (!type||type==='其他') return tips;
+  return tips.filter(([category])=>category===type||categoryOf(category)===type);
+}
+
+const recipeExamples = {
+  饼干: ['面粉（低筋、中筋、高筋）', '黄油'],
+  蛋糕: ['鸡蛋', '奶油奶酪与淡奶油'],
+  面包: ['面粉（低筋、中筋、高筋）', '酵母'],
+  慕斯: ['吉利丁', '奶油奶酪与淡奶油'],
+  冰皮月饼: ['糯米粉与粘米粉', '玉米淀粉与澄粉'],
+  雪媚娘: ['糯米粉与粘米粉', '奶油奶酪与淡奶油'],
+  '布丁／奶冻': ['吉利丁', '奶油奶酪与淡奶油'],
+  家常菜: ['牛肉部位与做法','蔬菜冷冻速查'],
+  卤牛肉: ['牛肉部位与做法'],
+  发酵食品: ['酸奶：牛奶与菌种','酒类发酵记录'],
+  酸奶: ['酸奶：牛奶与菌种'],
+  酒: ['酒类发酵记录'],
+  宠物零食: ['猫狗零食的材料'],
+  猫零食: ['猫狗零食的材料'],
+  狗零食: ['猫狗零食的材料'],
+  其他: ['面粉（低筋、中筋、高筋）', '糖浆与蜂蜜'],
+};
+const normalizeName = value => value.toLowerCase().replace(/\s+/g,'');
+const applicable = (note,type) => !type || !note.type || note.type===type ||
+  categoryOf(note.type)===type || (note.type===categoryOf(type)&&note.type!=='其他');
+function matchesIngredient(input, key) {
+  const name=normalizeName(input), alias=normalizeName(key);
+  return name===alias || (alias.length>1 && name.includes(alias));
+}
+function matchesReference(reference, name) {
+  return [reference.name,...reference.aliases].some(key=>matchesIngredient(name,key));
+}
+function referenceCard(reference, type) {
+  const tips = referenceTips(reference,type);
+  const links = reference.sources.map(([label,path])=>{
+    const url=path.startsWith('/')?bakingSource+path:path;
+    return '<li><a href="'+esc(url)+'" target="_blank" rel="noopener">'+esc(label)+'</a></li>';
+  }).join('');
+  const facts=reference.facts?.map(([label,detail])=>'<li><strong>'+esc(label)+'</strong> '+esc(detail)+'</li>').join('');
+  return '<article class="reference-card"><h3>'+esc(reference.name)+'</h3><p>'+esc(reference.effect)+'</p>'+
+    (facts?'<ul class="reference-facts">'+facts+'</ul>':'')+
+    tips.map(([category,tip])=>'<p><strong>'+esc(category)+'试做</strong> '+esc(tip)+'</p>').join('')+
+    '<ul class="source-list" aria-label="资料来源">'+links+'</ul></article>';
+}
+function renderReferences() {
+  const type=guideCategory.value, group=guideGroup.value, query=normalizeName(guideSearch.value);
+  const matches = name => normalizeName(name).includes(query);
+  const references=materialReferences.filter(r=>
+    (!group || (r.group||'烘焙与甜点')===group) &&
+    (!type || type==='其他' || referenceTips(r,type).length) &&
+    [r.name,...r.aliases,...(r.facts||[]).map(([label])=>label)].some(matches)
+  );
+  $('guides').innerHTML=references.map(r=>referenceCard(r,type)).join('')||
+    '<p class="muted">没有找到匹配的材料。可以换个关键词，或切换到全部主题、全部类别。</p>';
+  const notes=data.materialNotes.filter(note=>applicable(note,type)&&matches(note.name));
+  const empty=type||query?'当前筛选下没有笔记。':'还没有笔记。你可以记下替换材料的克数和试做结果。';
+  $('material-notes').innerHTML=notes.slice().reverse().map(note=>
+    '<article><h3>'+esc(note.name)+'</h3><p class="muted">'+esc(note.type||'通用')+'</p>'+
+    '<p class="personal-text">'+esc(note.text)+'</p>'+
+    '<button type="button" data-edit-note="'+esc(note.id)+'">编辑笔记</button></article>'
+  ).join('')||'<p class="muted">'+empty+'</p>';
+}
+function updateHint() {
+  const type=recipeType();
+  const selected=ingredients().map(item=>item.name).filter(Boolean);
+  const matched=materialReferences.filter(r=>
+    (r.group!==fermentationGroup || ['发酵食品','宠物零食'].includes(categoryOf(type))) &&
+    selected.some(name=>matchesReference(r,name))
+  );
+  const chosen=selected.length ? matched : materialReferences.filter(r=>(recipeExamples[type]||[]).includes(r.name));
+  const notes=data.materialNotes.filter(note=>applicable(note,type)&&
+    (selected.some(name=>matchesIngredient(name,note.name)) || matched.some(r=>r.name===note.name))
+  );
+  $('hint').innerHTML='<h3>'+esc(type)+'的材料提示</h3>'+
+    chosen.map(r=>'<p><strong>'+esc(r.name)+'</strong> '+esc(r.tips[type]||r.effect)+'</p>').join('')+
+    notes.map(note=>'<p class="personal-text"><strong>'+esc(note.name)+' · 我的笔记</strong> '+esc(note.text)+'</p>').join('')+
+    (!chosen.length&&!notes.length?'<p class="muted">可以选择具体类型或材料来查看提示，也可以补充你的制作经验。</p>':'');
+}
+function noteMessage(message) {
+  const status=$('material-note-status');
+  status.textContent=message;
+  status.hidden=!message;
+}
+function openNote(note=null, type='', name='') {
+  editingNote=note;
+  $('material-editor-heading').textContent=note?'编辑笔记':'补充我的笔记';
+  noteForm.elements.material.value=note?.name||name;
+  noteForm.elements.type.value=note?.type??type;
+  noteForm.elements.text.value=note?.text||'';
+  const suggestions=new Set([...names(),...materialReferences.map(r=>r.name)]);
+  $('reference-material-names').replaceChildren(...[...suggestions].map(item=>new Option(item)));
+  noteMessage('');
+  noteEditor.showModal();
+}
+guideCategory.onchange=renderReferences;
+guideGroup.onchange=renderReferences;
+guideSearch.oninput=renderReferences;
+$('recipe-reference').onclick=()=>{
+  guideCategory.value=recipeType();
+  guideGroup.value='';
+  guideSearch.value='';
+  renderReferences();
+  tab('guide');
+};
+$('add-material-note').onclick=()=>openNote(null,guideCategory.value,guideSearch.value.trim());
+$('bake-note').onclick=()=>{
+  const selected=[...new Set(ingredients().map(item=>item.name).filter(Boolean))];
+  openNote(null,recipeType(),selected.length===1?selected[0]:'');
+};
+$('material-notes').onclick=event=>{
+  const note=data.materialNotes.find(item=>item.id===event.target.dataset.editNote);
+  if (note) openNote(note);
+};
+$('cancel-material-note').onclick=()=>{if(!busy) noteEditor.close();};
+noteEditor.addEventListener('cancel',event=>{if(busy) event.preventDefault();});
+noteForm.onsubmit=async event=>{
+  event.preventDefault();
+  if (busy) return;
+  if (!ready) return noteMessage('手账还没同步成功，请稍后重试。');
+  const fields=values(noteForm), name=fields.material.trim(), text=fields.text.trim(), type=fields.type;
+  if (!name||!text) return noteMessage('请填写材料名称和笔记。');
+  const next=structuredClone(data);
+  if (editingNote) {
+    const index=next.materialNotes.findIndex(note=>note.id===editingNote.id);
+    const current=next.materialNotes[index];
+    if (!current||current.name!==editingNote.name||current.text!==editingNote.text||current.type!==editingNote.type) {
+      return noteMessage('这条笔记已在另一台设备更新，请关闭窗口后重新打开它。');
+    }
+    next.materialNotes[index]={...current,name,text,type};
+  } else {
+    next.materialNotes.push({id:crypto.randomUUID(),name,text,type});
+  }
+  noteMessage('');
+  if (await save(next,'已保存材料笔记。',noteMessage)) {
+    if (!$('guide').hidden) {
+      if (type && guideCategory.value && guideCategory.value!==type) guideCategory.value=type;
+      guideSearch.value='';
+      renderReferences();
+    }
+    noteEditor.close();
+  }
+};
+function deadline(batch) {
+  const after = batch.opened && batch.days ? dateAt(dayIndex(batch.opened)+batch.days) : '';
+  return [batch.expiry,after].filter(Boolean).sort()[0] || '';
+}
+function usable(batch,date) {
+  const end = deadline(batch);
+  return batch.left > 0 && batch.bought <= date && (!end || end >= date);
+}
+function allocate(batches, ingredients, date) {
+  const lines = [];
+  for (const item of ingredients) {
+    let need = Math.round(item.amount*100);
+    const choices = batches.filter(b=>b.name===item.name && usable(b,date)).sort((a,b)=>a.bought.localeCompare(b.bought)||a.created.localeCompare(b.created));
+    for (const batch of choices) {
+      const taken = Math.min(Math.round(batch.left*100),need);
+      if (!taken) break;
+      batch.left = grams(batch.left-taken/100);
+      need -= taken;
+      lines.push({name:item.name,bought:batch.bought,amount:taken/100,cost:taken/100*batch.price/batch.size});
+    }
+    if (need) throw new Error(item.name+'缺少 '+need/100+' 克可用库存，请先录入采购批次。');
+  }
+  return lines;
+}
+function notice(text) {$('status').textContent=text;}
+function tab(id) {
+  for (const section of document.querySelectorAll('main>section')) section.hidden = section.id!==id;
+  for (const button of document.querySelectorAll('nav button')) button.setAttribute('aria-pressed',String(button.dataset.tab===id));
+}
+document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>tab(b.dataset.tab));
+function names() {return [...new Set(data.batches.map(b=>b.name))].sort((a,b)=>a.localeCompare(b,'zh'));}
+function row(name='',amount='') {
+  const el = document.createElement('div');
+  el.className='row';
+  el.innerHTML='<label>材料<select name="material" required></select></label><label>用量（克）<input name="amount" type="number" min="0.01" step="0.01" required></label><button type="button" aria-label="删除这行材料">删除</button>';
+  $('ingredients').append(el);
+  el.querySelector('input').value=amount;
+  setChoices(el.querySelector('select'),name);
+  el.querySelector('button').onclick=()=>{el.remove();if (!$('ingredients').children.length) row();updateHint();estimate();renderMoldEstimate();};
+}
+function setChoices(select,name=select.value) {
+  select.replaceChildren(new Option('选择材料',''),...names().map(n=>new Option(n,n)));
+  select.value=name;
+}
+function ingredients() {
+  return [...$('ingredients').children].map(el=>({name:el.querySelector('select').value,amount:Number(el.querySelector('input').value)}));
+}
+function estimate() {
+  const items=ingredients(), date=baking.elements.date.value, count=Number(baking.elements.count.value);
+  let message='填写用料后显示原料成本。';
+  if (date && items.length && items.every(i=>i.name && i.amount>0)) {
+    try {
+      const lines=allocate(structuredClone(data.batches),items,date);
+      const total=lines.reduce((sum,line)=>sum+line.cost,0);
+      message='预计整批 '+money(total)+(count>0?' · 每个 '+money(total/count):'');
+    } catch(e) {message=e.message;}
+  }
+  $('estimate').textContent=message;
+}
+const moldForm=$('mold-form'), moldEditor=$('mold-editor');
+let editingMold=null, selectMoldAfterSave=false;
+function moldMessage(message) {
+  const status=$('mold-status');
+  status.textContent=message;
+  status.hidden=!message;
+}
+function currentMold() {
+  return data.molds.find(mold=>mold.id===baking.elements.moldId.value);
+}
+function openMold(mold=null,fromRecipe=false) {
+  editingMold=mold;
+  selectMoldAfterSave=fromRecipe;
+  moldForm.reset();
+  $('mold-editor-heading').textContent=mold?'编辑模具':'新增模具';
+  if (mold) {
+    for (const key of ['name','size','cavities','fillGrams']) moldForm.elements[key].value=mold[key]??'';
+  }
+  moldMessage('');
+  moldEditor.showModal();
+}
+function renderMolds() {
+  const picked=baking.elements.moldId.value;
+  baking.elements.moldId.replaceChildren(new Option('不使用',''),...data.molds.map(mold=>new Option(mold.name,mold.id)));
+  baking.elements.moldId.value=data.molds.some(mold=>mold.id===picked)?picked:'';
+  $('mold-list').innerHTML=data.molds.map(mold=>
+    '<article><h3>'+esc(mold.name)+'</h3><p>'+esc([mold.size,mold.cavities+' 格／模',mold.fillGrams===null?'待补每格克重':mold.fillGrams+' 克／格'].filter(Boolean).join(' · '))+'</p>'+
+    '<button type="button" data-edit-mold="'+esc(mold.id)+'">编辑模具</button></article>'
+  ).join('')||'<p class="muted">保存常用模具，做配方时可以直接选用。</p>';
+  renderMoldEstimate();
+}
+function moldYield(weight,fillGrams,cavities) {
+  const total=Math.round(weight*100), perPiece=Math.round(fillGrams*100);
+  const quantity=Math.floor(total/perPiece);
+  return {quantity,runs:Math.ceil(quantity/cavities),left:(total%perPiece)/100};
+}
+function estimateMold() {
+  const mold=currentMold();
+  if (!mold?.fillGrams) return null;
+  const manual=baking.elements.fillWeight.valueAsNumber;
+  const rows=ingredients().filter(item=>item.name&&item.amount>0);
+  const weight=Number.isFinite(manual)?manual:grams(rows.reduce((sum,item)=>sum+item.amount,0));
+  if (!Number.isFinite(weight)||weight<=0) return null;
+  return {...moldYield(weight,mold.fillGrams,mold.cavities),weight,manual:Number.isFinite(manual)};
+}
+function renderMoldEstimate() {
+  const mold=currentMold(), result=estimateMold();
+  $('fill-weight-field').hidden=!mold;
+  baking.elements.fillWeight.disabled=!mold;
+  $('edit-mold-from-recipe').hidden=!mold;
+  $('use-mold-estimate').hidden=!(result?.quantity>0);
+  let text='';
+  if (mold&&!mold.fillGrams) {
+    text='这个模具还没有每格克重。试做后可以点「补记或修改克重」。';
+  } else if (mold&&!result) {
+    text='填写可入模的重量，或先填写用料克数。';
+  } else if (result) {
+    const {quantity,runs,left,weight,manual}=result;
+    text='约 '+quantity+' 个 · '+runs+' 模次 · 余约 '+left+' 克。'+
+      (manual?'按填写的 '+weight+' 克估算。':'暂按 '+weight+' 克用料估算。馅料、裹粉或损耗较多时，可以填写实际可入模重量。');
+  }
+  $('mold-estimate').textContent=text;
+}
+$('add-mold').onclick=()=>openMold();
+$('add-mold-from-recipe').onclick=()=>openMold(null,true);
+$('edit-mold-from-recipe').onclick=()=>{const mold=currentMold();if(mold) openMold(mold,true);};
+$('mold-list').onclick=event=>{
+  const mold=data.molds.find(item=>item.id===event.target.dataset.editMold);
+  if (mold) openMold(mold);
+};
+$('cancel-mold').onclick=()=>{if(!busy) moldEditor.close();};
+moldEditor.addEventListener('cancel',event=>{if(busy) event.preventDefault();});
+$('use-mold-estimate').onclick=()=>{
+  const result=estimateMold();
+  if (!result?.quantity) return;
+  baking.elements.count.value=result.quantity;
+  estimate();
+};
+moldForm.onsubmit=async event=>{
+  event.preventDefault();
+  if (busy) return;
+  if (!ready) return moldMessage('手账还没同步成功，请稍后重试。');
+  const fields=values(moldForm), name=fields.name.trim();
+  if (!name) return moldMessage('请填写模具名称。');
+  const next=structuredClone(data);
+  const mold={id:editingMold?.id||crypto.randomUUID(),name,size:fields.size.trim(),
+    cavities:Number(fields.cavities),fillGrams:fields.fillGrams===''?null:Number(fields.fillGrams)};
+  if (editingMold) {
+    const index=next.molds.findIndex(item=>item.id===mold.id);
+    const current=next.molds[index];
+    if (!current||['name','size','cavities','fillGrams'].some(key=>current[key]!==editingMold[key])) {
+      return moldMessage('模具已在另一台设备更新，请关闭窗口后重新打开。');
+    }
+    next.molds[index]=mold;
+  } else {
+    next.molds.push(mold);
+  }
+  moldMessage('');
+  if (await save(next,'已保存模具。',moldMessage)) {
+    if (selectMoldAfterSave) baking.elements.moldId.value=mold.id;
+    renderMoldEstimate();
+    moldEditor.close();
+  }
+};
+
+function recordMethod(record) {
+  return record.method==='烘干（烘干机）'?'烘干':record.method||'烘烤';
+}
+function productionDetails(record) {
+  const details=[recordMethod(record)];
+  if (Number.isFinite(record.temp)) details.push(record.temp+'℃');
+  if (Number.isFinite(record.minutes)) details.push(record.minutes+' 分钟');
+  return details.join(' · ');
+}
+function render() {
+  const today=localDay();
+  const due=data.batches.filter(b=>b.left>0 && deadline(b) && dayIndex(deadline(b))-dayIndex(today)<=3);
+  const out=names().filter(name=>!data.batches.some(b=>b.name===name&&usable(b,today)));
+  $('alerts').innerHTML=(due.length||out.length)?'<aside><h3>库存提醒</h3>'+due.map(b=>'<p class="warn">'+esc(b.name)+' · '+esc(deadline(b))+(deadline(b)<today?' 已过期':' 到期')+'</p>').join('')+(out.length?'<p>请补货并录入新价格：'+out.map(esc).join('、')+'</p>':'')+'</aside>':'';
+  $('stock-names').replaceChildren(...names().map(name=>new Option(name)));
+  $('batches').innerHTML=data.batches.slice().reverse().map(b=>'<article><h3>'+esc(b.name)+'</h3><p>剩 '+b.left+' / '+b.size+' 克 · 买入 '+money(b.price)+'</p><p class="muted">购买 '+esc(b.bought)+' · 有效期限 '+esc(deadline(b)||'未填写')+'</p><button data-edit="'+esc(b.id)+'">修改库存或日期</button> '+(b.left>0&&deadline(b)?'<button data-calendar="'+esc(b.id)+'">添加到期日历提醒</button>':'')+'</article>').join('')||'<p class="muted">先录入一批材料，保存制作记录时就可以扣库存。</p>';
+  renderRecords();
+  for (const select of $('ingredients').querySelectorAll('select')) setChoices(select);
+  renderReferences();
+  updateHint();
+  renderMolds();
+  estimate();
+}
+function renderRecords() {
+  const filter=$('history-category').value;
+  const records=data.records.filter(r=>!filter || (r.category||categoryOf(r.type))===filter);
+  $('records').innerHTML=records.slice().reverse().map(r=>'<article><h3>'+esc(r.title)+'</h3><p class="muted">'+esc(r.date)+' · '+esc(r.category||categoryOf(r.type))+(r.type&&(r.category||categoryOf(r.type))!==r.type?' · '+esc(r.type):'')+(r.lightMeal?' · 减脂餐':'')+' · '+esc(productionDetails(r))+' · '+r.count+' 个／份</p>'+(r.moldName?'<p>模具：'+esc(r.moldName)+'</p>':'')+'<p>整批 '+money(r.total)+' · 每个 '+money(r.total/r.count)+'</p><details><summary>用料、步骤与口感</summary><p>'+r.lines.map(l=>esc(l.name)+' '+l.amount+' 克 · '+esc(l.bought)+' 批次 · '+money(l.cost)).join('<br>')+'</p>'+renderTimeline(r)+'<p>'+esc(r.notes||'暂无口感记录')+'</p></details><p><button data-copy="'+esc(r.id)+'">按这份配方再做</button></p></article>').join('')||(data.records.length?'<p class="muted">没有符合条件的制作记录。</p>':'<p class="muted">保存第一次制作后，配方和当时的成本会显示在这里。</p>');
+}
+$('history-category').onchange=renderRecords;
+const storageKey='helene-kitchen-journal:v1:'+location.pathname.replace(/\/index\.html$/,'/').replace(/\/?$/,'/');
+const backupFormat='helene-kitchen-journal';
+let storedValue=null;
+function validJournal(journal) {
+  const strings=(object,keys)=>keys.every(key=>typeof object[key]==='string');
+  const numbers=(object,keys)=>keys.every(key=>typeof object[key]==='number'&&Number.isFinite(object[key]));
+  const entry=(object,keys)=>object && strings(object,keys);
+  const lists={...journal,materialNotes:journal?.materialNotes??[],molds:journal?.molds??[]};
+  return Array.isArray(lists.batches)&&lists.batches.every(b=>entry(b,['id','name','bought','created'])&&numbers(b,['size','price','left'])&&b.size>0)&&
+    Array.isArray(lists.records)&&lists.records.every(r=>entry(r,['id','title','date','type'])&&numbers(r,['count','total'])&&r.count>0&&
+      Array.isArray(r.items)&&r.items.every(i=>entry(i,['name'])&&numbers(i,['amount']))&&
+      Array.isArray(r.lines)&&r.lines.every(l=>entry(l,['name','bought'])&&numbers(l,['amount','cost']))&&
+      (r.timeline===undefined||(Array.isArray(r.timeline)&&r.timeline.every(step=>entry(step,['time','action'])))))&&
+    Array.isArray(lists.materialNotes)&&lists.materialNotes.every(n=>entry(n,['id','name','type','text']))&&
+    Array.isArray(lists.molds)&&lists.molds.every(m=>entry(m,['id','name','size'])&&Number.isInteger(m.cavities)&&m.cavities>0&&
+      (m.fillGrams===null||(Number.isFinite(m.fillGrams)&&m.fillGrams>=0.01)));
+}
+function restoreLocal(raw) {
+  const journal=raw===null?{batches:[],records:[],materialNotes:[],molds:[]}:JSON.parse(raw);
+  if (!validJournal(journal)) throw new Error('本机资料无法读取，请先确认备份。');
+  data={...journal,materialNotes:journal.materialNotes??[],molds:journal.molds??[]};
+  storedValue=raw;
+  ready=true;
+  render();
+}
+async function save(next,message,onError=notice) {
+  if (!ready||busy) return false;
+  busy=true;
+  try {
+    const current=localStorage.getItem(storageKey);
+    if (current!==storedValue) {
+      restoreLocal(current);
+      throw new Error('同一浏览器的另一个页面有新保存，请核对后重试。');
+    }
+    const serialized=JSON.stringify(next);
+    localStorage.setItem(storageKey,serialized);
+    storedValue=serialized;
+    data=next;
+    render();
+    notice(message);
+    return true;
+  } catch(error) {
+    onError(error.name==='QuotaExceededError'?'浏览器存储空间不足，请先导出备份。':error.message);
+    return false;
+  } finally { busy=false; }
+}
+$('export-backup').onclick=()=>{
+  if (!ready) return notice('本机资料尚未成功读取。');
+  const json=JSON.stringify({format:backupFormat,version:1,exportedAt:new Date().toISOString(),data},null,2);
+  const url=URL.createObjectURL(new Blob([json],{type:'application/json'}));
+  const link=document.createElement('a');
+  link.href=url;
+  link.download='helene-kitchen-'+localDay()+'.json';
+  document.body.append(link);
+  link.click();
+  link.remove();
+  setTimeout(()=>URL.revokeObjectURL(url),10000);
+  notice('已导出备份文件。');
+};
+$('import-backup').onchange=async event=>{
+  const input=event.currentTarget, file=input.files[0];
+  input.value='';
+  if (!file) return;
+  try {
+    if (file.size>10000000) throw new Error('备份文件过大。');
+    const payload=JSON.parse(await file.text());
+    if (payload?.format!==backupFormat||payload.version!==1||!validJournal(payload.data)) throw new Error('请选择由厨房手账导出的有效 JSON 备份。');
+    const next={...payload.data,materialNotes:payload.data.materialNotes??[],molds:payload.data.molds??[]};
+    const counts=[next.records.length+' 条制作记录',next.batches.length+' 个库存批次',next.molds.length+' 个模具',next.materialNotes.length+' 条材料笔记'];
+    if (!confirm('备份包含 '+counts.join('、')+'。导入会替换这个浏览器内的手账资料，确定导入吗？')) return;
+    if(await save(next,'已导入备份。')) resetBake();
+  } catch(error) {notice(error instanceof SyntaxError?'文件不是有效的 JSON 备份。':error.message);}
+};
+window.addEventListener('storage',event=>{
+  if (event.key!==storageKey || busy) return;
+  try {restoreLocal(event.newValue);notice('已读取另一个标签页保存的资料。');}
+  catch(error) {notice(error.message);}
+});
+function values(form) {return Object.fromEntries(new FormData(form));}
+function resetStock() {
+  editId=null;inventory.reset();inventory.elements.bought.value=localDay();
+  $('batch-heading').textContent='录入采购批次';
+  $('cancel-edit').hidden=true;
+}
+inventory.onsubmit=async event=>{
+  event.preventDefault();
+  if (!ready||busy) return;
+  const f=values(inventory), old=data.batches.find(b=>b.id===editId);
+  const batch={...f,name:f.name.trim(),size:Number(f.size),price:Number(f.price),left:f.left===''?Number(f.size):Number(f.left),days:Number(f.days),id:old?.id||crypto.randomUUID(),created:old?.created||new Date().toISOString()};
+  if (!batch.name||batch.left>batch.size) return notice('请填写材料名称，剩余重量不能超过原包装重量。');
+  if (Boolean(batch.opened)!==Boolean(batch.days)) return notice('请同时填写开封日和开封后的可用天数，或两项留空。');
+  if (batch.bought>localDay()||batch.opened>localDay()||batch.opened&&batch.opened<batch.bought) return notice('请检查购买日和开封日。');
+  const next=structuredClone(data);
+  if (old) next.batches[next.batches.findIndex(b=>b.id===old.id)]=batch;
+  else next.batches.push(batch);
+  if (await save(next,'已保存库存批次。')) resetStock();
+};
+const defaultMethods = {西式甜点:'冷藏定型',中式点心:'蒸制',中式面点:'蒸制',家常菜:'其他',发酵食品:'发酵',宠物零食:'其他',其他:'其他',慕斯:'冷藏定型',冰皮月饼:'蒸制',雪媚娘:'蒸制','布丁／奶冻':'冷藏定型',煎堆:'油炸',荷花酥:'油炸',卤牛肉:'卤制'};
+let methodChosen = false;
+function updateMethod() {
+  const {method,temp,minutes}=baking.elements;
+  const oven=method.value==='烘烤';
+  const processHasTemperature=['烘干','发酵'].includes(method.value);
+  temp.required=minutes.required=oven;
+  temp.min=oven?'1':'-100';
+  $('temperature-label').textContent=oven?'烤箱温度（℃）':processHasTemperature?method.value+'温度（℃，选填）':'温度（℃，选填）';
+  $('duration-label').textContent=oven?'烘烤时间（分钟）':method.value+'用时（分钟，选填）';
+}
+function resetBake() {
+  baking.reset(); loadTimeline(); setRecipeTypes(); methodChosen=false; updateMethod(); baking.elements.date.value=localDay(); $('ingredients').replaceChildren(); row(); updateHint(); estimate(); renderMoldEstimate();
+}
+baking.addEventListener('input',()=>{estimate();renderMoldEstimate();});
+baking.addEventListener('change',event=>{
+  if (event.target.name==='method') {
+    methodChosen=true;
+    updateMethod();
+  }
+  if (event.target.name==='category') setRecipeTypes();
+  const classificationChanged=['type','category'].includes(event.target.name);
+  if (classificationChanged&&!methodChosen&&!baking.elements.temp.value&&!baking.elements.minutes.value) {
+    baking.elements.method.value=defaultMethods[recipeType()]||defaultMethods[baking.elements.category.value]||'烘烤';
+    updateMethod();
+  }
+  if (classificationChanged||event.target.name==='material') updateHint();
+});
+$('add-row').onclick=()=>row();
+$('cancel-edit').onclick=resetStock;
+baking.onsubmit=async event=>{
+  event.preventDefault();
+  if (!ready||busy) return;
+  const {title,date,type,category,lightMeal,method,temp,minutes,count,notes,fillWeight}=values(baking), items=ingredients();
+  if (!title.trim()||date>localDay()) return notice('请填写成品名称和有效的制作日期。');
+  const timeline=enteredTimeline();
+  if (timeline.some(step=>!step.action)) return notice('填写了时间的步骤，也请填写对应的操作。');
+  const steps=timeline.map(({time,action})=>time?time+' · '+action:action).join('\n');
+  if (steps.length>10000) return notice('制作步骤合计超过 10000 字，请缩短后再保存。');
+  const next=structuredClone(data);
+  try {
+    const lines=allocate(next.batches,items,date);
+    const total=lines.reduce((sum,line)=>sum+line.cost,0);
+    next.records.push({id:crypto.randomUUID(),title:title.trim(),date,type,category,lightMeal:Boolean(lightMeal),moldId:currentMold()?.id||null,moldName:currentMold()?.name||'',fillWeight:fillWeight?Number(fillWeight):null,method,temp:temp===''?null:Number(temp),minutes:minutes===''?null:Number(minutes),count:Number(count),steps,timeline,notes,items,lines,total});
+    if (await save(next,'已保存制作记录并扣库存，整批原料 '+money(total)+'。')) {
+      resetBake();
+      $('history-category').value='';
+      renderRecords();
+      tab('history');
+    }
+  } catch(e) {notice(e.message);}
+};
+function calendar(batch) {
+  const escapeText = text=>text.replace(/[\\;,]/g,'\\$&').replace(/\r?\n/g,'\\n');
+  const end=deadline(batch);
+  const lines=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Bake Journal//ZH','BEGIN:VEVENT','UID:'+batch.id+'@bake-journal','DTSTAMP:'+new Date().toISOString().replace(/[-:]|\.\d{3}/g,''),'DTSTART:'+end.replaceAll('-','')+'T090000','SUMMARY:'+escapeText(batch.name+' 到期'),'BEGIN:VALARM','TRIGGER:-P3D','ACTION:DISPLAY','DESCRIPTION:'+escapeText(batch.name+' 还有 3 天到期'),'END:VALARM','END:VEVENT','END:VCALENDAR'];
+  const url=URL.createObjectURL(new Blob([lines.join('\r\n')+'\r\n'],{type:'text/calendar;charset=utf-8'}));
+  const link=document.createElement('a');
+  link.href=url;link.download='烘焙材料到期提醒.ics';link.click();
+  setTimeout(()=>URL.revokeObjectURL(url),10000);
+  notice('已下载日历事件。请在手机日历中导入并查看提醒时间，修改到期日后也请更新日历事件。');
+}
+$('batches').onclick=event=>{
+  const {edit,calendar:calendarId}=event.target.dataset;
+  if (calendarId) return calendar(data.batches.find(b=>b.id===calendarId));
+  if (!edit) return;
+  const batch=data.batches.find(b=>b.id===edit);
+  editId=batch.id;
+  for (const key of ['name','size','price','left','bought','expiry','opened','days']) inventory.elements[key].value=batch[key]|| (key==='left'||key==='price'?'0':'');
+  $('batch-heading').textContent='修改库存批次';
+  $('cancel-edit').hidden=false;
+  inventory.scrollIntoView({block:'start'});
+};
+$('records').onclick=event=>{
+  const record=data.records.find(r=>r.id===event.target.dataset.copy);
+  if (!record) return;
+  resetBake();
+  baking.elements.category.value=record.category||categoryOf(record.type);
+  setRecipeTypes(record.type);
+  baking.elements.lightMeal.checked=Boolean(record.lightMeal);
+  baking.elements.moldId.value=data.molds.some(mold=>mold.id===record.moldId)?record.moldId:'';
+  for (const key of ['title','temp','minutes','count','fillWeight']) baking.elements[key].value=record[key]??'';
+  loadTimeline(recordTimeline(record));
+  baking.elements.method.value=recordMethod(record);
+  methodChosen=true;
+  updateMethod();
+  $('ingredients').replaceChildren();
+  record.items.forEach(i=>row(i.name,i.amount));
+  updateHint();estimate();renderMoldEstimate();tab('bake');
+};
+resetStock();resetBake();tab('bake');render();
+try {restoreLocal(localStorage.getItem(storageKey));}
+catch(error) {notice('无法读取这个浏览器的储存。请在普通浏览器窗口打开网页，然后重试。');}
+</script></html>
